@@ -22,3 +22,4 @@ debug.keystore
 *.aab
 .build-outputs/
 .android-preview/
+public/assets/aistudio/
