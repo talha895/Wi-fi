@@ -44,6 +44,7 @@ data class AdbSystemState(
     val isUsbDebugEnabled: Boolean = false,
     val isDevOptionsEnabled: Boolean = false,
     val isNotificationsGranted: Boolean = false,
+    val isRootBinaryPresent: Boolean = false,
 )
 
 data class ActivityLogEntry(

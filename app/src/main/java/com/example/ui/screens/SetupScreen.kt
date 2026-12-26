@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,6 +24,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.BatterySaver
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.DeveloperMode
@@ -30,6 +34,7 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Usb
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -42,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.ui.MainUiState
@@ -193,6 +199,20 @@ fun SetupScreen(
                                 },
                                 done = state.adbState.isNotificationsGranted,
                             )
+                            HorizontalDivider(
+                                modifier = Modifier.padding(horizontal = 16.dp),
+                                color = MaterialTheme.colorScheme.outlineVariant,
+                            )
+                            ChecklistRow(
+                                icon = Icons.Rounded.AdminPanelSettings,
+                                title = "Root Status (Optional)",
+                                subtitle = if (state.adbState.isRootBinaryPresent) {
+                                    "su binary mila • Control tab mein Root TCP/IP use kar sakte hain"
+                                } else {
+                                    "Not Rooted • Neeche free official root guides dekhein"
+                                },
+                                done = state.adbState.isRootBinaryPresent,
+                            )
                         }
                     }
                 }
@@ -303,6 +323,104 @@ fun SetupScreen(
                         onShare = { onShareCommand(state.connectCommand) },
                         copyTestTag = "copy_connect_command_button",
                     )
+                }
+            }
+
+            // Official Free Open-Source Root Guides
+            item {
+                val context = LocalContext.current
+                fun openRepo(url: String) {
+                    runCatching {
+                        context.startActivity(
+                            Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    }
+                }
+
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SectionHeader(
+                        title = "Free Open-Source Root Guides",
+                        subtitle = "App khud phone root nahi kar sakti — official PC tools use karein",
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(22.dp),
+                        color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.4f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.42f)),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.WarningAmber,
+                                    contentDescription = "Root warning",
+                                    tint = MaterialTheme.colorScheme.tertiary,
+                                    modifier = Modifier.size(20.dp),
+                                )
+                                Text(
+                                    text = "Data Wipe Warning (Magisk / KernelSU)",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                )
+                            }
+                            Text(
+                                text = "1. Sabse pehle apne phone ka full backup lein (Bootloader unlock hone par saara data erase ho jata hai).\n" +
+                                    "2. Developer Options mein OEM Unlocking & USB Debugging ON karein.\n" +
+                                    "3. PC se fastboot ke zariye bootloader unlock karein.\n" +
+                                    "4. Official firmware se boot.img / init_boot.img nikal kar Magisk app mein patch karein.\n" +
+                                    "5. Patched image ko fastboot flash se phone par flash karein, phir DataADB ka Root TCP/IP Fallback (port 5555) ON karein.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                            )
+                            Text(
+                                text = "Tip: Bina root ke Shizuku chalane ke liye kisi dusre phone ka Hotspot (bina data ke) connect karke ek dafa Wireless Debugging ON karein.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                OutlinedButton(
+                                    onClick = { openRepo("https://github.com/topjohnwu/Magisk") },
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(48.dp)
+                                        .testTag("open_magisk_repo_button"),
+                                    shape = RoundedCornerShape(14.dp),
+                                ) {
+                                    Text("Magisk")
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                        contentDescription = "Open Magisk GitHub",
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                }
+                                OutlinedButton(
+                                    onClick = { openRepo("https://github.com/tiann/KernelSU") },
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(48.dp)
+                                        .testTag("open_kernelsu_repo_button"),
+                                    shape = RoundedCornerShape(14.dp),
+                                ) {
+                                    Text("KernelSU")
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                        contentDescription = "Open KernelSU GitHub",
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
 

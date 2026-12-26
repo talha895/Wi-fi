@@ -17,6 +17,7 @@ import com.example.data.TriggerResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.net.Inet4Address
 import java.util.concurrent.TimeUnit
 
@@ -70,6 +71,21 @@ object SystemAdbController {
         }.getOrDefault(false)
     }
 
+    fun isRootBinaryPresent(): Boolean {
+        val paths = arrayOf(
+            "/system/bin/su",
+            "/system/xbin/su",
+            "/sbin/su",
+            "/system/sd/xbin/su",
+            "/data/local/su",
+            "/data/local/bin/su",
+            "/data/local/xbin/su",
+        )
+        return paths.any { path ->
+            runCatching { File(path).exists() }.getOrDefault(false)
+        }
+    }
+
     fun readAdbSystemState(context: Context): AdbSystemState {
         return AdbSystemState(
             hasWriteSecureSettings = hasWriteSecureSettings(context),
@@ -77,6 +93,7 @@ object SystemAdbController {
             isUsbDebugEnabled = isUsbDebuggingEnabled(context),
             isDevOptionsEnabled = isDeveloperOptionsEnabled(context),
             isNotificationsGranted = hasNotificationPermission(context),
+            isRootBinaryPresent = isRootBinaryPresent(),
         )
     }
 
