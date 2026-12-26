@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">DataADB</string>
+    <string name="tile_label">DataADB Auto</string>
+    <string name="notification_channel_name">Auto-Monitor Service</string>
+    <string name="notification_channel_desc">Mobile data monitor karta hai aur Wireless Debugging auto-toggle karta hai</string>
+    <string name="notification_title_active">DataADB Monitor Active</string>
+    <string name="notification_title_paused">DataADB Paused</string>
+    <string name="notification_action_stop">Band Karein</string>
+    <string name="notification_action_trigger">Test ON</string>
+    <string name="fgs_special_use_subtype">Monitors cellular network transitions requested by the user to automatically toggle Wireless Debugging developer setting when mobile data activates without Wi-Fi.</string>
+
+    <string name="nav_control">Control</string>
+    <string name="nav_setup">Setup</string>
+    <string name="nav_logs">Logs</string>
+</resources>

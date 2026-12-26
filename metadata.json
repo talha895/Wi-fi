@@ -1,0 +1,6 @@
+{
+  "name": "DataADB",
+  "description": "Monitors mobile data and automatically toggles Wireless Debugging without requiring Wi-Fi, with setup diagnostics, activity logs, and a Quick Settings tile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
